@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.UUID;
 
 @Service
 @RequiredArgsConstructor
@@ -16,7 +17,7 @@ public class MedicalServiceService {
         return serviceRepository.findAll();
     }
 
-    public MedicalService getById(Long id) {
+    public MedicalService getById(UUID id) {
         return serviceRepository.findById(id).orElseThrow(() -> new RuntimeException("Услуга не найдена"));
     }
 }
