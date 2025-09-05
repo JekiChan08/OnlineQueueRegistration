@@ -8,5 +8,5 @@ import java.util.List;
 import java.util.UUID;
 
 public interface AppointmentRepository extends JpaRepository<Appointment, UUID> {
-    List<Appointment> findByDate(LocalDate date); // Поиск записей по дате
+    List<Appointment> findByDate(LocalDate date);
 }

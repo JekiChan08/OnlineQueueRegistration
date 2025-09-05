@@ -9,5 +9,5 @@ import java.util.List;
 import java.util.UUID;
 
 public interface TimeSlotRepository extends JpaRepository<TimeSlot, UUID> {
-    List<TimeSlot> findByDateAndAvailable(LocalDate date, Boolean available); // Доступные слоты по дате
+    List<TimeSlot> findByDateAndAvailable(LocalDate date, Boolean available);
 }

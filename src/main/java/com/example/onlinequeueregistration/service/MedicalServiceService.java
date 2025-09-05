@@ -1,23 +1,43 @@
 package com.example.onlinequeueregistration.service;
 
-import com.example.onlinequeueregistration.model.MedicalService;
+import com.example.onlinequeueregistration.dto.*;
+import com.example.onlinequeueregistration.model.*;
+import com.example.onlinequeueregistration.model.Intermediate_objects.EmployeePhoto;
+import com.example.onlinequeueregistration.model.enums.Role;
+import com.example.onlinequeueregistration.repository.EmployeePhotoRepository;
+import com.example.onlinequeueregistration.repository.EmployeeRepository;
 import com.example.onlinequeueregistration.repository.MedicalServiceRepository;
+import com.example.onlinequeueregistration.service.FileUploadService;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
+import jakarta.transaction.Transactional;
+import java.io.IOException;
 import java.util.List;
-import java.util.UUID;
+import java.util.Optional;
+import java.util.stream.Collectors;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class MedicalServiceService {
-    private final MedicalServiceRepository serviceRepository;
 
-    public List<MedicalService> getAllServices() {
-        return serviceRepository.findAll();
-    }
+    private final FileUploadService fileUploadService;
+    private final EmployeeRepository employeeRepository;
+    private final EmployeePhotoRepository employeePhotoRepository;
+    private final MedicalServiceRepository medicalServiceRepository;
 
-    public MedicalService getById(UUID id) {
-        return serviceRepository.findById(id).orElseThrow(() -> new RuntimeException("Услуга не найдена"));
+    @Value("${file.upload.dir}")
+    private String fileUploadDir;
+
+
+
+
+
+    public MedicalService save(MedicalService medicalService) {
+        return medicalServiceRepository.save(medicalService);
     }
 }

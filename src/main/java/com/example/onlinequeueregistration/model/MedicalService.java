@@ -1,12 +1,10 @@
 package com.example.onlinequeueregistration.model;
 
-
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.math.BigDecimal;
 import java.util.List;
 import java.util.UUID;
 
@@ -14,17 +12,24 @@ import java.util.UUID;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class MedicalService { //Медицинская услуга
+public class MedicalService {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
     private String name;
 
-    private Integer durationMinutes;
+    @OneToMany(mappedBy = "medicalService", cascade = CascadeType.ALL)
+    private List<Procedure> procedures;
 
-    private BigDecimal price;
+    @OneToMany
+    @JoinColumn(name = "medical_service_id")
+    private List<Employee> doctors;
 
-    @ManyToMany(mappedBy = "services")
-    private List<Appointment> appointments;
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "description_id")
+    private Description description;
+
+    @Column(columnDefinition = "TEXT")
+    private String contraindications;
 }

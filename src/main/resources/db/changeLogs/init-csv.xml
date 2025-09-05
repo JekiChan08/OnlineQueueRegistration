@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.0.xsd">
+
+    <changeSet id="1" author="JackieChan">
+        <loadData tableName="patient"
+                  file="db/data/patient.csv"
+                  separator=",">
+            <column name="id" type="uuid"/>
+            <column name="full_name" type="string"/>
+            <column name="birth_year" type="numeric"/>
+            <column name="phone" type="string"/>
+        </loadData>
+
+        <loadData tableName="medical_service"
+                  file="db/data/medical_service.csv"
+                  separator=",">
+            <column name="id" type="uuid"/>
+            <column name="name" type="string"/>
+        </loadData>
+
+        <loadData tableName="procedure"
+                  file="db/data/procedure.csv"
+                  separator=",">
+            <column name="id" type="uuid"/>
+            <column name="name" type="string"/>
+            <column name="duration_minutes" type="numeric"/>
+            <column name="price" type="numeric"/>
+            <column name="medical_service_id" type="uuid"/>
+        </loadData>
+    </changeSet>
+</databaseChangeLog>

@@ -7,5 +7,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.UUID;
 
 public interface PatientRepository extends JpaRepository<Patient, UUID> {
-    Patient findByPhone(String phone); // Кастомный метод для поиска по телефону
+    Patient findByPhone(String phone);
 }

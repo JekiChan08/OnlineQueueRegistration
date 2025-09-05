@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+    http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.0.xsd">
+
+    <changeSet id="1" author="JackieChan">
+        <createTable tableName="patient">
+            <column name="id" type="uuid" autoIncrement="false">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="full_name" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="birth_year" type="integer"/>
+            <column name="phone" type="varchar(20)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <createTable tableName="medical_service">
+            <column name="id" type="uuid" autoIncrement="false">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <createTable tableName="procedure">
+            <column name="id" type="uuid" autoIncrement="false">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="name" type="varchar(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="duration_minutes" type="integer"/>
+            <column name="price" type="decimal(10,2)"/>
+            <column name="medical_service_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addForeignKeyConstraint constraintName="fk_procedure_medical_service"
+                                 baseTableName="procedure"
+                                 baseColumnNames="medical_service_id"
+                                 referencedTableName="medical_service"
+                                 referencedColumnNames="id"/>
+
+        <createTable tableName="appointment">
+            <column name="id" type="uuid" autoIncrement="false">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="patient_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="date" type="date"/>
+            <column name="time" type="time"/>
+            <column name="status" type="varchar(50)"/>
+            <column name="total_price" type="decimal(10,2)"/>
+        </createTable>
+        <addForeignKeyConstraint constraintName="fk_appointment_patient"
+                                 baseTableName="appointment"
+                                 baseColumnNames="patient_id"
+                                 referencedTableName="patient"
+                                 referencedColumnNames="id"/>
+
+        <createTable tableName="time_slot">
+            <column name="id" type="uuid" autoIncrement="false">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="date" type="date"/>
+            <column name="start_time" type="time"/>
+            <column name="end_time" type="time"/>
+            <column name="available" type="boolean" defaultValue="true"/>
+        </createTable>
+
+        <createTable tableName="appointment_procedures">
+            <column name="appointment_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+            <column name="procedure_id" type="uuid">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+        <addPrimaryKey tableName="appointment_procedures"
+                       columnNames="appointment_id, procedure_id"
+                       constraintName="pk_appointment_procedures"/>
+        <addForeignKeyConstraint constraintName="fk_appointment_procedures_appointment"
+                                 baseTableName="appointment_procedures"
+                                 baseColumnNames="appointment_id"
+                                 referencedTableName="appointment"
+                                 referencedColumnNames="id"/>
+        <addForeignKeyConstraint constraintName="fk_appointment_procedures_procedure"
+                                 baseTableName="appointment_procedures"
+                                 baseColumnNames="procedure_id"
+                                 referencedTableName="procedure"
+                                 referencedColumnNames="id"/>
+    </changeSet>
+</databaseChangeLog>

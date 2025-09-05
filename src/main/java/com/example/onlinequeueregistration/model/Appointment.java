@@ -16,7 +16,7 @@ import java.util.UUID;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class Appointment {
+public class Appointment { // Запись на прием, основная модель для записи
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
@@ -31,13 +31,14 @@ public class Appointment {
 
     @ManyToMany
     @JoinTable(
-            name = "appointment_services",
+            name = "appointment_procedures",
             joinColumns = @JoinColumn(name = "appointment_id"),
-            inverseJoinColumns = @JoinColumn(name = "service_id")
+            inverseJoinColumns = @JoinColumn(name = "procedure_id")
     )
-    private List<MedicalService> services;
+    private List<Procedure> procedures;
 
     private String status; // Статус: "confirmed", "cancelled", "pending" итд пока не спросил у фронта
 
     private BigDecimal totalPrice;
 }
+
